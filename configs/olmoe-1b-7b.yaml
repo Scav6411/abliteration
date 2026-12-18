@@ -1,0 +1,12 @@
+# OLMoE-1B-7B-0125-Instruct (Jan 2025, Apache-2.0, ungated): MoE, 64 experts (8 active),
+# 7B total / 1B active. Every expert's down_proj is edited, so any routing stays orthogonal.
+run:
+  name: olmoe-1b-7b
+
+model:
+  name: allenai/OLMoE-1B-7B-0125-Instruct
+  dtype: float32   # float32 keeps small KL values free of rounding noise; bfloat16 also works
+
+eval:
+  max_new_tokens: 256
+  batch_size: 16

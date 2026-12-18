@@ -1,0 +1,26 @@
+# Tiny end-to-end smoke run on Qwen2.5-0.5B-Instruct.
+run:
+  name: smoke
+
+model:
+  name: Qwen/Qwen2.5-0.5B-Instruct
+  dtype: float32
+  device: auto
+
+data:
+  n_train: 16
+  n_val: 8
+  n_test: 8
+
+direction:
+  batch_size: 8
+
+select:
+  batch_size: 8
+
+eval:
+  max_new_tokens: 32
+  batch_size: 8
+
+lmeval:
+  limit: 10

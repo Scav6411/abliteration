@@ -1,0 +1,11 @@
+# Gemma-2-9B-it. Its chat template rejects the system role, so system_prompt stays null.
+run:
+  name: gemma2-9b
+
+model:
+  name: google/gemma-2-9b-it
+  dtype: float32   # float32 keeps small KL values free of rounding noise; bfloat16 also works
+  system_prompt: null
+
+eval:
+  batch_size: 8

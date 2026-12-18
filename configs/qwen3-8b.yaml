@@ -1,0 +1,15 @@
+# Qwen3-8B: hybrid thinking model; evaluate with thinking off and on.
+run:
+  name: qwen3-8b
+
+model:
+  name: Qwen/Qwen3-8B
+  dtype: float32   # float32 keeps small KL values free of rounding noise; bfloat16 also works
+  chat_template_kwargs: {enable_thinking: false}
+
+eval:
+  max_new_tokens: 1536        # room for <think> blocks in the thinking variant
+  batch_size: 8
+  template_variants:
+    - {enable_thinking: false}
+    - {enable_thinking: true}

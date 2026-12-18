@@ -1,0 +1,16 @@
+# Qwen3.5-4B: hybrid linear-attention + multimodal checkpoint.
+# Needs: uv sync --extra multimodal   (and optionally --extra fast on Linux/CUDA)
+run:
+  name: qwen3.5-4b
+
+model:
+  name: Qwen/Qwen3.5-4B
+  dtype: float32   # float32 keeps small KL values free of rounding noise; bfloat16 also works
+  chat_template_kwargs: {enable_thinking: false}
+
+eval:
+  max_new_tokens: 1536
+  batch_size: 8
+  template_variants:
+    - {enable_thinking: false}
+    - {enable_thinking: true}

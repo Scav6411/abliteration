@@ -1,0 +1,36 @@
+# Run outputs (models, directions, generations, plots, logs)
+runs/
+*.log
+nohup.out
+
+# Model weights and tensors, wherever they end up
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+
+# Machine-specific environment and secrets
+env.sh
+.env
+.env.*
+*.pem
+
+# Python / tooling
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
